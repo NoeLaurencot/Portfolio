@@ -125,10 +125,11 @@ function validateEmail() { // no argument because only one email input
         return { valid: false, error: getErrorMessage("emailTooLong", LANG) };
     }
 
+    // TODO: more checks for domain
     // simple regex checks, not very robust
     if (/^[.]/.test(email) || // Starts with '.'
         /[.]$/.test(email) || // Ends with '.'
-        /[^"]*\.\.[^"]*/.test(email)) { // Has unquoted '..'
+        /[^"]*\.\.[^"]*/.test(local)) { // Has unquoted '..'
         return { valid: false, error: getErrorMessage("invalidEmail", LANG) };
     }
 
