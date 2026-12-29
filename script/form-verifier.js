@@ -127,8 +127,8 @@ function validateEmail() { // no argument because only one email input
 
     // TODO: more checks for domain
     // simple regex checks, not very robust
-    if (/^[.]/.test(email) || // Starts with '.'
-        /[.]$/.test(email) || // Ends with '.'
+    if (/^[.]/.test(local) || // Starts with '.'
+        /[.]$/.test(local) || // Ends with '.'
         /[^"]*\.\.[^"]*/.test(local)) { // Has unquoted '..'
         return { valid: false, error: getErrorMessage("invalidEmail", LANG) };
     }
