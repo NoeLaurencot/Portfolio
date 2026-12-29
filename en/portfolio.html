@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        let savedTheme = localStorage.getItem("theme") || "light";
+        let savedTheme = localStorage.getItem("theme") || "dark";
         document.documentElement.setAttribute('data-theme', savedTheme);
     </script>
     <title>Portfolio</title>
@@ -13,13 +13,12 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/util.css">
     <link rel="stylesheet" href="../css/mobile.css">
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 
 <body>
     <nav id="navbar">
-        <div class="theme-wrapper">
-            <button class="no-selection" id="theme-toggle"></button>
-        </div>
+        <div class="nav-initials no-selection">NL</div>
 
         <div class="nav-links">
             <button class="scroll-button" data-target="#home">Home</button>
@@ -29,18 +28,30 @@
             <button class="scroll-button" data-target="#contact">Contact</button>
         </div>
 
-        <div class="lang-wrapper">
-            <a class="no-selection" href="../portfolio.html">🇫🇷</a>
+        <div class="nav-buttons">
+            <div class="theme-wrapper">
+                <button class="no-selection" id="theme-toggle"><!-- icon inserted with js --></button>
+            </div>
+
+            <div class="lang-wrapper">
+                <a class="no-selection" href="../fr/portfolio.html">🇬🇧</a>
+            </div>
         </div>
     </nav>
+
+    <!-- progress bar -->
+    <div id="progress-bar"></div>
+
+    <!-- background canvas -->
+    <canvas id="bg-canvas"></canvas>
 
     <div id="body-main">
         <main>
             <div class="main-container">
                 <div id="home">
-                    <p>Hey, I am</p>
+                    <p>Hello, my name is</p>
                     <h1>Noé Laurençot</h1>
-                    <h3>Computer Science student</h3>
+                    <h3>Computer Science bachelor's student at IUT2 Grenoble</h3>
 
                     <button class="down-arrow scroll-button" data-target="#about">
                         <div class="top-arrow">
@@ -57,110 +68,18 @@
                 <div class="main-tile" id="about">
                     <h2 class="tile-title">Who am I?</h2>
                     <div class="main-tile-content">
-                        <img src="../assets/img/profile_picture.png" alt="Noé Laurençot's profile picture">
+                        <img src="../assets/img/profile_picture.jpg" alt="Noé Laurençot's profile picture">
                         <div>
-                            <h3>Noé Laurençot</h3>
-                            <p>Second-year Computer Science student - <span class="age-calc"></span> years old</p>
-                            <p>I am particularly interested in application development, website creation, and Linux
-                                systems.</p>
-                        </div>
-                    </div>
-                </div>
+                            <h3>Noé Laurençot - <span class="age-calc"><!-- age inserted with js --></span> years old</h3>
+                            <p class="subtitle">Second-year Computer Science Bachelor's student at IUT2 Grenoble</p>
 
-                <button class="down-arrow scroll-button" data-target="#skills">
-                    <div class="top-arrow">
-                        <span class="top-arrow-left"></span>
-                        <span class="top-arrow-right"></span>
-                    </div>
-                    <div class="bottom-arrow">
-                        <span class="bottom-arrow-left"></span>
-                        <span class="bottom-arrow-right"></span>
-                    </div>
-                </button>
+                            <p>Passionate about application and web development, I am particularly interested in
+                                the Linux ecosystem, software development, system administration. My bachelor's program enables me to
+                                design complete technological solutions, from the back end to the user interface.
+                            </p>
 
-                <div class="tile-spacer"></div>
-
-                <div class="main-tile" id="skills">
-                    <div class="tile-title">
-                        <h2>My skill stack</h2>
-                    </div>
-
-                    <div class="skill-category">
-                        <h3 class="category-title">Languages</h3>
-                        <div class="skill-grid">
-                            <div class="skill-tile">
-                                <h4>Java</h4>
-                                <p>Pixel array manipulation, array comparison, and data structures.</p>
-                                <span class="project-tag">Brouillimg</span>
-                            </div>
-                            <div class="skill-tile">
-                                <h4>Python</h4>
-                                <p>Graph algorithms and web backend.</p>
-                                <span class="project-tag">GraphMaze · Gaullois</span>
-                            </div>
-                            <div class="skill-tile">
-                                <h4>HTML / CSS</h4>
-                                <p>Website structure and layout, and dynamic templates.</p>
-                                <span class="project-tag">Gaullois · Portfolio</span>
-                            </div>
-                            <div class="skill-tile">
-                                <h4>JavaScript</h4>
-                                <p>Front-end interactions: navigation and scroll animations.</p>
-                                <span class="project-tag">Portfolio</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <h3 class="category-title">Databases</h3>
-                        <div class="skill-grid">
-                            <div class="skill-tile">
-                                <h4>SQL</h4>
-                                <p>Relational schema design for an online store (products, orders, and users).</p>
-                                <span class="project-tag">Gaullois</span>
-                            </div>
-                            <div class="skill-tile">
-                                <h4>Connectivity & security</h4>
-                                <p>Flask-to-database connectivity and authentication.</p>
-                                <span class="project-tag">Gaullois</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <h3 class="category-title">Frameworks and libraries</h3>
-                        <div class="skill-grid">
-                            <div class="skill-tile">
-                                <h4>Flask</h4>
-                                <p>API and page rendering for a fictional store, with routes and sessions.</p>
-                                <span class="project-tag">Gaullois</span>
-                            </div>
-                            <div class="skill-tile">
-                                <h4>NetworkX</h4>
-                                <p>Maze generation using minimum spanning trees and shortest-path searches with BFS.</p>
-                                <span class="project-tag">GraphMaze</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <h3 class="category-title">Tools and systems</h3>
-                        <div class="skill-grid">
-                            <div class="skill-tile">
-                                <h4>Git / GitHub</h4>
-                                <p>Version control across all my projects, from solo work to group projects.</p>
-                                <span class="project-tag">All projects</span>
-                            </div>
-                            <div class="skill-tile">
-                                <h4>Linux</h4>
-                                <p>My day to day development environment.</p>
-                                <span class="project-tag">Personal use</span>
-                            </div>
-                            <div class="skill-tile">
-                                <h4>Deployment</h4>
-                                <p>Deploying a Flask application on Render.</p>
-                                <span class="project-tag">Gaullois</span>
-                            </div>
+                            <p><strong>Looking for an 8-12 week internship starting in April 2027</strong>
+                                in web or software development.</p>
                         </div>
                     </div>
                 </div>
@@ -184,40 +103,159 @@
                     </div>
                     <div class="hor-scroll-container">
                         <div class="inline-tile">
+                            <h3>Tablut</h3>
+                            <p>A Nordic board game developed with JavaFX. It includes several game modes, with the
+                                ability to play against the computer at multiple configurable difficulty levels.
+                            </p>
+                            <p class="tags">Java · JavaFX · MinMax</p>
+                            <a href="https://github.com/NoeLaurencot/Tablut/tree/javafx" target="_blank">View on
+                                GitHub</a>
+                        </div>
+
+                        <div class="inline-tile">
                             <h3>Brouillimg</h3>
-                            <p>Java CLI program for scrambling and unscrambling images by permuting their rows with a
-                                15 bit key, and breaking that key without knowing it (Euclidean distance, Pearson
-                                correlation, variance, and neighbor similarity).</p>
-                            <p class="tags">Java · Image processing · Cryptanalysis</p>
-                            <a href="https://github.com/NoeLaurencot/Brouillimg">View on GitHub</a>
+                            <p>A Java CLI program that encrypts and decrypts images by shuffling their rows with a
+                                15-bit key, and breaks the key without knowing it (Euclidean distance, Pearson
+                                correlation, variance, and neighboring similarity).</p>
+                            <p class="tags">Java · Image Processing · Cryptanalysis</p>
+                            <a href="https://github.com/NoeLaurencot/Brouillimg" target="_blank">View on GitHub</a>
                         </div>
 
                         <div class="inline-tile">
                             <h3>Gaullois</h3>
-                            <p>Fictional luxury clothing e-commerce store developed with Flask as a group project.
-                                Database management, password hashing, and deployment.</p>
+                            <p>A fictional luxury clothing e-commerce store developed with Flask as a group project.
+                                It includes database management, password hashing, and deployment.</p>
                             <p class="tags">Python · Flask · SQL</p>
-                            <a href="https://github.com/NoeLaurencot/Gaullois">View on GitHub</a>
-                            <a href="https://sae-ecommerce.onrender.com/">Visit the website</a>
+                            <a href="https://github.com/NoeLaurencot/Gaullois" target="_blank">View on GitHub</a>
+                            <a href="https://sae-ecommerce.onrender.com/" target="_blank">View the website</a>
                         </div>
 
                         <div class="inline-tile">
                             <h3>GraphMaze</h3>
-                            <p>Maze generator based on graph theory: undirected graph representation, generation using
-                                a minimum spanning tree, and shortest-path searches with BFS.
+                            <p>A maze generator based on graph theory: undirected graph representation, generation with
+                                a minimum spanning tree, and shortest-path search using BFS.
                             </p>
-                            <p class="tags">Python · NetworkX · Graph theory</p>
-                            <a href="https://github.com/NoeLaurencot/GraphMaze">View on GitHub</a>
-                            <a href="https://noelaurencot.github.io/GraphMaze/">Documentation</a>
+                            <p class="tags">Python · NetworkX · Graph Theory</p>
+                            <a href="https://github.com/NoeLaurencot/GraphMaze" target="_blank">View on GitHub</a>
+                            <a href="https://noelaurencot.github.io/GraphMaze/" target="_blank">Documentation</a>
                         </div>
 
                         <div class="inline-tile">
                             <h3>Portfolio</h3>
-                            <p>My portfolio, the one you are currently viewing. I decided to make it as a static site
-                                to improve my HTML, CSS, and JavaScript skills.
+                            <p>This is my portfolio, the one you are currently viewing. I chose to build it as a static
+                                website to improve my HTML, CSS, and JavaScript skills.
                             </p>
                             <p class="tags">HTML · CSS · JavaScript</p>
-                            <a href="https://github.com/NoeLaurencot/Portfolio">View on GitHub</a>
+                            <a href="https://github.com/NoeLaurencot/Portfolio" target="_blank">View on GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="down-arrow scroll-button" data-target="#skills">
+                    <div class="top-arrow">
+                        <span class="top-arrow-left"></span>
+                        <span class="top-arrow-right"></span>
+                    </div>
+                    <div class="bottom-arrow">
+                        <span class="bottom-arrow-left"></span>
+                        <span class="bottom-arrow-right"></span>
+                    </div>
+                </button>
+
+                <div class="tile-spacer"></div>
+
+                <div class="main-tile" id="skills">
+                    <div class="tile-title">
+                        <h2>My technical skills</h2>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="category-title">Languages</h3>
+                        <div class="skill-grid">
+                            <div class="skill-tile">
+                                <span class="devicon-java-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-c-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-cplusplus-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-python-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-html5-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-css3-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-javascript-plain colored skill-icon"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="category-title">Frameworks and libraries</h3>
+                        <div class="skill-grid">
+                            <div class="skill-tile">
+                                <span class="devicon-flask-original skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <img class="skill-icon" draggable="false" src="../assets/img/java-fx-icon.svg" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="category-title">Databases</h3>
+                        <div class="skill-grid">
+                            <div class="skill-tile">
+                                <span class="devicon-mysql-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-postgresql-plain colored skill-icon"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="category-title">Development environments</h3>
+                        <div class="skill-grid">
+                            <div class="skill-tile">
+                                <span class="devicon-vscode-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <img class="skill-icon" draggable="false" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/intellij/intellij-original.svg">
+                            </div>
+                            <div class="skill-tile">
+                                <img class="skill-icon" draggable="false" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/clion/clion-original.svg">
+                            </div>
+                            <div class="skill-tile">
+                                <img class="skill-icon" draggable="false" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/datagrip/datagrip-original.svg" />
+                            </div>
+                            <div class="skill-tile">
+                                <img class="skill-icon" draggable="false" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pycharm/pycharm-original.svg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="category-title">Tools and systems</h3>
+                        <div class="skill-grid">
+                            <div class="skill-tile">
+                                <span class="devicon-linux-plain skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-windows8-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-git-plain colored skill-icon"></span>
+                            </div>
+                            <div class="skill-tile">
+                                <span class="devicon-github-plain skill-icon"></span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -236,10 +274,18 @@
                 <div class="tile-spacer"></div>
 
                 <div class="main-tile" id="contact">
-                    <div>
-
+                    <div id="contact-text-container">
+                        <h2>Contact</h2>
+                        <!-- Include GDPR information -->
+                        <p>If you have a question or feedback, or would like to get in touch,
+                            you can use this form. I will respond as soon as possible.
+                            The submitted information is used only to respond to you.
+                        </p>
+                        <p>Currently unavailable</p>
                     </div>
-                    <div>
+                    <div id="form-container">
+                        <!-- using forminit - GDPR compliant -->
+                        <!-- TODO: add the email feature -->
                         <form action="">
                             <div class="form-horizontal">
                                 <div class="form-vertical">
@@ -255,26 +301,21 @@
                             <div class="form-vertical">
                                 <label for="form-email">Email <span class="red-text">*</span></label>
                                 <input id="form-email" type="email" required>
+                                <span class="red-text form-error-message"></span>
                             </div>
 
                             <div class="form-vertical">
                                 <label for="form-text">Message <span class="red-text">*</span></label>
                                 <textarea name="" id="form-text" required></textarea>
+                                <span class="red-text form-error-message"></span>
                             </div>
 
-                            <button type="submit">Send</button>
+                            <button type="submit" disabled>Send</button>
                         </form>
                     </div>
                 </div>
             </div>
         </main>
-    </div>
-
-    <footer>
-    </footer>
-
-    <div id="circle-decoration-wrapper">
-        <span id="circle-decoration"></span>
     </div>
 
     <script src="../script/navbar.js"></script>
@@ -283,7 +324,8 @@
     <script src="../script/scrolling-manager.js"></script>
     <script src="../script/replace-date.js"></script>
     <script src="../script/theme-manager.js"></script>
-    <script src="../script/click-manager.js"></script>
+    <script src="../script/form-verifier.js"></script>
+    <script src="../script/progress-bar.js"></script>
 </body>
 
 </html>
